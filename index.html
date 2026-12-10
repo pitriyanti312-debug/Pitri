@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Absensi Kelas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>E-<span>Absensi</span></h2>
+        <p class="menu-title">MENU UTAMA</p>
+
+        <a href="#" class="menu active" data-page="dashboard">Dashboard</a>
+        <a href="#" class="menu" data-page="form-absensi">Form Absensi</a>
+        <a href="#" class="menu" data-page="absensi">Data Absensi</a>
+        <a href="#" class="menu" data-page="tentang">Tentang</a>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <h3>Sistem Informasi Kehadiran Siswa</h3>
+                <p id="tanggalHariIni"></p>
+            </div>
+            <div class="profile">PY</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+
+            <div class="welcome">
+                <h1>Selamat Datang di E-Absensi!</h1>
+                <p>Pantau dan kelola kehadiran siswa dengan mudah.</p>
+
+                <div class="welcome-actions">
+                    <button onclick="bukaHalaman('form-absensi')">
+                        + Buat Absensi
+                    </button>
+
+                    <button class="secondary-btn"
+                        onclick="bukaHalaman('absensi')">
+                        Lihat Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card blue">
+                    <h4>Total Absensi</h4>
+                    <h1 id="totalAbsensi">0</h1>
+                    <p>Jumlah seluruh data</p>
+                </div>
+
+                <div class="stat-card green">
+                    <h4>Hadir</h4>
+                    <h1 id="totalHadir">0</h1>
+                    <p>Siswa hadir</p>
+                </div>
+
+                <div class="stat-card orange">
+                    <h4>Izin</h4>
+                    <h1 id="totalIzin">0</h1>
+                    <p>Siswa izin</p>
+                </div>
+
+                <div class="stat-card red">
+                    <h4>Sakit</h4>
+                    <h1 id="totalSakit">0</h1>
+                    <p>Siswa sakit</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <h3>Ringkasan Kehadiran</h3>
+                    <div class="chart">
+                        <div class="circle" id="persentaseHadir">
+                            <span id="angkaPersen">0%</span>
+                            <small>HADIR</small>
+                        </div>
+
+                        <div class="legend">
+                            <p>🟢 Hadir: <b id="legendHadir">0</b></p>
+                            <p>🟠 Izin: <b id="legendIzin">0</b></p>
+                            <p>🔴 Sakit: <b id="legendSakit">0</b></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Grafik Kehadiran</h3>
+                    <div class="bar-chart" id="grafik">
+                        <p>Belum ada data absensi.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel recent">
+                <h3>Aktivitas Terbaru</h3>
+                <button class="small-btn"
+                    onclick="bukaHalaman('absensi')">
+                    Lihat Semua
+                </button>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NAMA</th>
+                                <th>KELAS</th>
+                                <th>TANGGAL</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTerbaru"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FORM ABSENSI -->
+        <section id="form-absensi" class="page hidden">
+            <div class="panel">
+                <h2>Form Absensi Siswa</h2>
+                <p>Silakan isi data kehadiran siswa.</p>
+
+                <form id="formAbsensi">
+
+                    <label>Nama Siswa</label>
+                    <input type="text" id="nama"
+                        placeholder="Masukkan nama siswa" required>
+
+                    <label>Kelas</label>
+                    <input type="text" id="kelas"
+                        placeholder="Contoh: 10 A" required>
+
+                    <label>Tanggal</label>
+                    <input type="date" id="tanggal" required>
+
+                    <label>Status Kehadiran</label>
+                    <select id="status" required>
+                        <option value="">Pilih Status</option>
+                        <option value="Hadir">Hadir</option>
+                        <option value="Izin">Izin</option>
+                        <option value="Sakit">Sakit</option>
+                    </select>
+
+                    <label>Keterangan</label>
+                    <textarea id="keterangan"
+                        placeholder="Masukkan keterangan (opsional)"></textarea>
+
+                    <button type="submit" class="submit-btn">
+                        Simpan Absensi
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- DATA ABSENSI -->
+        <section id="absensi" class="page hidden">
+            <div class="panel">
+                <h2>Data Absensi Siswa</h2>
+                <p>Daftar seluruh data kehadiran siswa.</p>
+
+                <input type="text" id="cariData"
+                    placeholder="Cari nama atau kelas...">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NO</th>
+                                <th>NAMA</th>
+                                <th>KELAS</th>
+                                <th>TANGGAL</th>
+                                <th>STATUS</th>
+                                <th>KETERANGAN</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelAbsensi"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENTANG -->
+        <section id="tentang" class="page hidden">
+            <div class="panel about">
+                <h2>Tentang E-Absensi</h2>
+                <p>
+                    E-Absensi Kelas merupakan aplikasi sistem informasi
+                    yang digunakan untuk membantu proses pencatatan,
+                    pengelolaan, dan pemantauan kehadiran siswa.
+                </p>
+
+                <h3>Tujuan Aplikasi</h3>
+                <ul>
+                    <li>Mempermudah pencatatan absensi siswa.</li>
+                    <li>Memantau jumlah kehadiran siswa.</li>
+                    <li>Menyimpan data absensi secara digital.</li>
+                    <li>Menampilkan laporan kehadiran.</li>
+                </ul>
+
+                <p><b>Nama Aplikasi:</b> E-Absensi Kelas</p>
+                <p><b>Versi:</b> 1.0</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
